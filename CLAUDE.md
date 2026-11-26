@@ -193,6 +193,16 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
   Generated sketch/BOM/JSON filenames go through `sketchName()` — the Arduino
   IDE rejects non-ASCII sketch names and requires the folder to match the
   `.ino`, so Greek build names are transliterated.
+- **Desk (`src/pages/Desk.jsx` + `src/components/desk/`)**: a first-person
+  office scene — wall, window (sky follows the real time of day), desk, lamp,
+  chair armrests in the foreground — with a monitor that runs a tiny OS
+  (`Computer.jsx`: boot, icons, taskbar, browser + notes windows) and a website
+  inside the browser (`MiniSite.jsx`, its own back/forward history; project
+  cards link to the real routes). Scene sizes are `cqw` of `.desk__stage`, so it
+  scales as one picture; parallax is written as `--px/--py` CSS vars from a rAF
+  loop (no re-renders). The stage and screen use `overflow: clip`, not
+  `hidden`, so focusing a field on the screen can't scroll the scene. Styles
+  use `desk__*`, `os__*` and `site__*` prefixes.
 - **Styling**: no CSS framework — plain CSS in `src/index.css` with design
   tokens defined as CSS custom properties in `:root`: a slate-based dark
   palette, a violet accent with a cyan secondary, a dense spacing scale

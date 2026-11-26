@@ -6,6 +6,7 @@ import Dashboard from './pages/Dashboard.jsx'
 import Podcast from './pages/Podcast.jsx'
 import SimLab from './pages/SimLab.jsx'
 import WiringLab from './pages/WiringLab.jsx'
+import Desk from './pages/Desk.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="podcast" element={<Podcast />} />
         <Route path="lab" element={<SimLab />} />
         <Route path="lab/wiring" element={<WiringLab />} />
+        <Route path="desk" element={<Desk />} />
         <Route path="about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Route>

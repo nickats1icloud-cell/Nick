@@ -15,6 +15,7 @@ export default function Navbar() {
           <NavLink to="/dashboard">Καντράν</NavLink>
           <NavLink to="/lab">Εργαστήριο</NavLink>
           <NavLink to="/podcast">Podcast</NavLink>
+          <NavLink to="/desk">Γραφείο</NavLink>
           <NavLink to="/about">About</NavLink>
         </nav>
       </div>
