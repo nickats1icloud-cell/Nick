@@ -172,7 +172,7 @@ export default function Desk() {
               <div className="desk__foot" />
               <div className="desk__bezel">
                 <Computer now={now} />
-                <span className="desk__brand">NICK</span>
+                <span className="desk__brand">ATSIWORKS</span>
                 <div className="desk__sticky" aria-hidden="true">
                   Backup
                   <br />

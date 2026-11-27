@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Nick" is a React + Vite single-page app with three features:
+"Nick" is the repository; the site itself is branded **AtsiWorks**
+(アツィワークス, Instagram `@atsiworks`), a React + Vite single-page app with
+three features:
 
 - `/dashboard` — a fully functional digital car instrument cluster (analog
   tacho/speedo, secondary gauges, warning lights, and a client-side vehicle
@@ -203,9 +205,23 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
   loop (no re-renders). The stage and screen use `overflow: clip`, not
   `hidden`, so focusing a field on the screen can't scroll the scene. Styles
   use `desk__*`, `os__*` and `site__*` prefixes.
+- **Branding**: AtsiWorks, with a garage / JDM feel — near-black background,
+  the logo's red (`--accent: #e8231f`) and cream (`--cream`) instead of pure
+  white, condensed italic uppercase headings (`--font-display`: Fira Sans
+  Extra Condensed, chosen because it has Greek glyphs — Anton does not) and
+  decorative katakana (`--font-jp`, class `.jp`). Fonts load from Google Fonts
+  in `index.html`. Logo files live in `public/brand/` (made from the uploaded
+  logo: full logo, `AW-` mark, round badge, Instagram banner, favicon); brand
+  constants and `brandAsset()` (adds the Pages base path) are in
+  `src/lib/brand.js`. The home page (`Home.jsx`, `aw-*` classes) is
+  full-bleed: `Layout.jsx` treats `/` as wide with an exact match, because
+  `'/'` would match every route in the `endsWith` test. `Layout.jsx` also
+  renders a red `.wipe` panel keyed on the pathname, so it replays on every
+  route change.
 - **Styling**: no CSS framework — plain CSS in `src/index.css` with design
-  tokens defined as CSS custom properties in `:root`: a slate-based dark
-  palette, a violet accent with a cyan secondary, a dense spacing scale
+  tokens defined as CSS custom properties in `:root`: the AtsiWorks black/red
+  palette (token names kept from the earlier theme, so every feature picked
+  it up), a cyan secondary for data, a dense spacing scale
   (`--sp-1`…`--sp-6`), elevation (`--shadow-1`…`--shadow-3`) and `--ease`.
   A global `:focus-visible` ring and a `prefers-reduced-motion` block live
   next to the tokens. Part icons are inline SVG (`PartIcon.jsx`) — no emoji.

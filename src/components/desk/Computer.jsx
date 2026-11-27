@@ -10,7 +10,7 @@ const BOOT_MS = 1600
 const NOTES_KEY = 'nick.desk.notes'
 
 const APPS = {
-  browser: { title: 'Browser — nick.gr', icon: 'browser', label: 'Browser' },
+  browser: { title: 'Browser — atsiworks.gr', icon: 'browser', label: 'Browser' },
   notes: { title: 'Σημειώσεις', icon: 'notes', label: 'Σημειώσεις' },
 }
 
@@ -120,7 +120,7 @@ export default function Computer({ now }) {
     <div className={`os os--${power}`}>
       {power === 'booting' && (
         <div className="os__boot">
-          <div className="os__logo">NickOS</div>
+          <div className="os__logo">AtsiOS</div>
           <div className="os__spinner" />
         </div>
       )}
@@ -139,7 +139,7 @@ export default function Computer({ now }) {
           </div>
 
           <footer className="os__taskbar">
-            <span className="os__start">N</span>
+            <span className="os__start">AW</span>
             {Object.entries(APPS).map(([id, app]) => (
               <button
                 key={id}

@@ -34,7 +34,7 @@ const PROJECTS = [
     title: 'Podcast coach',
     body: 'Ανάλυση RSS και απομαγνητοφώνησης με συμβουλές παρουσίασης στα ελληνικά.',
     tag: 'Ήχος · Λόγος',
-    color: '#a78bfa',
+    color: '#ff4d47',
   },
 ]
 
@@ -76,14 +76,14 @@ export default function MiniSite() {
         </button>
         <div className="site__url">
           <span className="site__lock" aria-hidden="true" />
-          nick.gr/{PAGES[page].path}
+          atsiworks.gr/{PAGES[page].path}
         </div>
       </div>
 
       <div className="site__body" ref={bodyRef}>
         <nav className="site__nav">
           <button type="button" className="site__logo" onClick={() => go('home')}>
-            nick<span>.gr</span>
+            atsi<span>works</span>
           </button>
           <div className="site__links">
             {Object.entries(PAGES).map(([id, p]) => (
@@ -227,7 +227,7 @@ export default function MiniSite() {
           </section>
         )}
 
-        <footer className="site__footer">© nick.gr · φτιαγμένο σε ένα γραφείο, με πολύ καφέ</footer>
+        <footer className="site__footer">© AtsiWorks · アツィワークス · φτιαγμένο στο γκαράζ</footer>
       </div>
     </div>
   )

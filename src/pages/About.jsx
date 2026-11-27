@@ -1,40 +1,52 @@
+import { BRAND_JP, INSTAGRAM_HANDLE, INSTAGRAM_URL, brandAsset } from '../lib/brand.js'
+
 export default function About() {
   return (
-    <section>
-      <h1>About</h1>
-      <p>
-        Αυτή είναι μια σελίδα δείγμα. Το project είναι στημένο με React 18,
-        Vite και React Router — μια καθαρή βάση για να χτίσεις τη δική σου
-        εφαρμογή.
-      </p>
-      <h2>Δομή project</h2>
-      <ul>
-        <li>
-          <code>src/components/</code> — επαναχρησιμοποιήσιμα components (Layout,
-          Navbar, Footer)
-        </li>
-        <li>
-          <code>src/pages/</code> — μία σελίδα ανά route
-        </li>
-        <li>
-          <code>src/App.jsx</code> — ορισμός των routes
-        </li>
-        <li>
-          <code>src/index.css</code> — global styles και design tokens
-        </li>
-      </ul>
-      <h2>Εντολές</h2>
-      <ul>
-        <li>
-          <code>npm run dev</code> — εκκίνηση dev server
-        </li>
-        <li>
-          <code>npm run build</code> — production build στο <code>dist/</code>
-        </li>
-        <li>
-          <code>npm run preview</code> — προεπισκόπηση του build
-        </li>
-      </ul>
+    <section className="aw-about">
+      <img
+        className="aw-about__badge"
+        src={brandAsset('atsiworks-badge.jpg')}
+        alt="Το στρογγυλό σήμα της AtsiWorks"
+        width="512"
+        height="512"
+      />
+      <div>
+        <p className="aw-eyebrow">
+          Σχετικά <span className="jp">{BRAND_JP}</span>
+        </p>
+        <h1>AtsiWorks</h1>
+        <p>
+          Η AtsiWorks είναι ένα γκαράζ για sim racing: εδώ σχεδιάζονται και δοκιμάζονται τα
+          εργαλεία που μπαίνουν στο rig, από ψηφιακά καντράν μέχρι button boxes και πεντάλ με
+          Arduino.
+        </p>
+        <p>
+          Δίπλα στις κατασκευές τρέχει και ένα ελληνόφωνο podcast για sim racing, με δικό του
+          εργαλείο που αναλύει κάθε επεισόδιο και προτείνει πώς να γίνει καλύτερο.
+        </p>
+        <h2>Τι θα βρεις εδώ</h2>
+        <ul>
+          <li>
+            <strong>Καντράν</strong>: όργανα αυτοκινήτου με προσομοίωση που οδηγείς.
+          </li>
+          <li>
+            <strong>Εργαστήριο</strong>: σχεδίαση και δοκιμή κατασκευών Arduino.
+          </li>
+          <li>
+            <strong>Podcast</strong>: ανάλυση επεισοδίων και συμβουλές παρουσίασης.
+          </li>
+          <li>
+            <strong>Γραφείο</strong>: το γκαράζ σε πρώτο πρόσωπο.
+          </li>
+        </ul>
+        <p>
+          Για νέα και builds:{' '}
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener">
+            {INSTAGRAM_HANDLE}
+          </a>{' '}
+          στο Instagram.
+        </p>
+      </div>
     </section>
   )
 }
