@@ -11,12 +11,12 @@ const NOTES_KEY = 'nick.desk.notes'
 
 const APPS = {
   browser: { title: 'Browser — atsiworks.gr', icon: 'browser', label: 'Browser' },
-  notes: { title: 'Notes', icon: 'notes', label: 'Notes' },
+  notes: { title: 'Σημειώσεις', icon: 'notes', label: 'Σημειώσεις' },
 }
 
 function readNotes() {
   try {
-    return localStorage.getItem(NOTES_KEY) ?? 'To do:\n- Tune FFB\n- New button box\n- Record Thursday episode'
+    return localStorage.getItem(NOTES_KEY) ?? 'Λίστα:\n- Ρύθμιση FFB\n- Νέο button box\n- Επεισόδιο Πέμπτης'
   } catch {
     return ''
   }
@@ -26,7 +26,7 @@ function AppIcon({ kind }) {
   if (kind === 'browser') {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#0891b2" />
+        <circle cx="12" cy="12" r="10" fill="#e8231f" />
         <path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20" stroke="#e0f2fe" strokeWidth="1.4" fill="none" />
       </svg>
     )
@@ -39,8 +39,8 @@ function AppIcon({ kind }) {
   )
 }
 
-export default function Computer({ now }) {
-  const [power, setPower] = useState('booting') // 'off' | 'booting' | 'on'
+export default function Computer({ now, initialPath = '', onPathChange, skipBoot = false }) {
+  const [power, setPower] = useState(skipBoot ? 'on' : 'booting') // 'off' | 'booting' | 'on'
   // Κατάσταση κάθε παραθύρου: 'open' | 'min' | 'closed'
   const [wins, setWins] = useState({ browser: 'open', notes: 'closed' })
   const [front, setFront] = useState('browser')
@@ -72,8 +72,8 @@ export default function Computer({ now }) {
 
   const togglePower = () => setPower((p) => (p === 'off' ? 'booting' : 'off'))
 
-  const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
-  const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  const time = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' })
+  const date = now.toLocaleDateString('el-GR', { day: 'numeric', month: 'short' })
 
   const renderWindow = (id) => {
     if (wins[id] === 'closed') return null
@@ -91,23 +91,23 @@ export default function Computer({ now }) {
             {APPS[id].title}
           </span>
           <span className="os__ctrls">
-            <button type="button" onClick={() => setWin(id, 'min')} aria-label="Minimise">
+            <button type="button" onClick={() => setWin(id, 'min')} aria-label="Ελαχιστοποίηση">
               –
             </button>
-            <button type="button" onClick={() => setWin(id, 'closed')} aria-label="Close" className="os__close">
+            <button type="button" onClick={() => setWin(id, 'closed')} aria-label="Κλείσιμο" className="os__close">
               ×
             </button>
           </span>
         </header>
         {id === 'browser' ? (
-          <MiniSite />
+          <MiniSite initialPath={initialPath} onPathChange={onPathChange} />
         ) : (
           <textarea
             className="os__notes"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             spellCheck={false}
-            aria-label="Notes"
+            aria-label="Σημειώσεις"
           />
         )}
       </section>
@@ -168,7 +168,7 @@ export default function Computer({ now }) {
         type="button"
         className={`os__power${power === 'off' ? '' : ' os__power--on'}`}
         onClick={togglePower}
-        aria-label={power === 'off' ? 'Turn the screen on' : 'Turn the screen off'}
+        aria-label={power === 'off' ? 'Άναψε την οθόνη' : 'Σβήσε την οθόνη'}
         title="Power"
       />
     </>

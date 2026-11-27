@@ -7,11 +7,14 @@ import Podcast from './pages/Podcast.jsx'
 import SimLab from './pages/SimLab.jsx'
 import WiringLab from './pages/WiringLab.jsx'
 import Desk from './pages/Desk.jsx'
+import AtsiWorks from './pages/AtsiWorks.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
   return (
     <Routes>
+      {/* Το site AtsiWorks σε full screen: δικό του κέλυφος, χωρίς Navbar/Footer. */}
+      <Route path="atsiworks/*" element={<AtsiWorks />} />
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
         <Route path="dashboard" element={<Dashboard />} />

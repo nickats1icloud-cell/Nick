@@ -5,7 +5,7 @@ export default function WallClock({ date }) {
   const h = (date.getHours() % 12) + m / 60
 
   return (
-    <div className="desk__clock" role="img" aria-label={`Clock: ${date.toLocaleTimeString('en-GB')}`}>
+    <div className="desk__clock" role="img" aria-label={`Ρολόι: ${date.toLocaleTimeString('el-GR')}`}>
       <svg viewBox="-50 -50 100 100">
         <circle r="47" fill="#f8fafc" stroke="#1f2937" strokeWidth="5" />
         {Array.from({ length: 12 }, (_, i) => (

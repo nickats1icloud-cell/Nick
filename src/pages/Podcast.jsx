@@ -74,7 +74,7 @@ export default function Podcast() {
   }
 
   return (
-    <div className="pod container" lang="el">
+    <div className="pod container">
       <header className="pod__header">
         <h1>Ραδιοφωνικός προπονητής</h1>
         <p className="pod__lead">

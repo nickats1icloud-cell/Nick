@@ -4,9 +4,9 @@ export default function NotFound() {
   return (
     <section className="notfound">
       <h1>404</h1>
-      <p>Wrong turn — this page doesn&apos;t exist.</p>
+      <p>Η σελίδα που ψάχνεις δεν βρέθηκε.</p>
       <Link to="/" className="btn btn--primary">
-        Back to the garage
+        Επιστροφή στην αρχική
       </Link>
     </section>
   )

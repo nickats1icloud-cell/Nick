@@ -4,9 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Nick" is the repository; the site itself is branded **AtsiWorks**
-(アツィワークス, Instagram `@atsiworks`), a React + Vite single-page app with
-three features:
+"Nick" is a React + Vite single-page app with three features:
 
 - `/dashboard` — a fully functional digital car instrument cluster (analog
   tacho/speedo, secondary gauges, warning lights, and a client-side vehicle
@@ -19,13 +17,8 @@ three features:
   parses the show's RSS feed and an episode transcript, scores both, and
   produces concrete Greek-language presentation advice.
 
-Language: the public-facing site is in **English** — the shell (navbar,
-footer), Home, About, Desk (and its mini-site), 404 and the Dashboard; `<html
-lang="en">`. The Lab (`/lab`, `/lab/wiring`) and the Podcast coach (which
-analyses Greek speech) are still in Greek; their root elements carry
-`lang="el"` so uppercase Greek titles drop their accents correctly. The README
-and in-code comments are mostly Greek — match the surrounding language of the
-file you're editing.
+The README, in-code comments, and UI copy are in Greek — match that language
+when writing user-facing strings or comments in this codebase.
 
 ## Sub-projects
 
@@ -67,7 +60,8 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
 
 - **Routing**: `src/main.jsx` mounts `<App>` inside a `BrowserRouter`;
   `src/App.jsx` defines all routes under a shared `Layout` (`/`, `/dashboard`,
-  `/lab`, `/lab/wiring`, `/podcast`, `/about`, catch-all `NotFound`). Routes
+  `/lab`, `/lab/wiring`, `/podcast`, `/desk`, `/about`, catch-all `NotFound`;
+  `/atsiworks/*` sits outside `Layout`). Routes
   listed in `WIDE_ROUTES` (`Layout.jsx`) skip the 960px `.container`. To add a page: create a component in
   `src/pages/` and add a `<Route>` in `App.jsx`; to add a nav link, edit
   `src/components/Navbar.jsx`.
@@ -200,34 +194,38 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
   Generated sketch/BOM/JSON filenames go through `sketchName()` — the Arduino
   IDE rejects non-ASCII sketch names and requires the folder to match the
   `.ino`, so Greek build names are transliterated.
-- **Desk (`src/pages/Desk.jsx` + `src/components/desk/`)**: a first-person
-  office scene — wall, window (sky follows the real time of day), desk, lamp,
-  chair armrests in the foreground — with a monitor that runs a tiny OS
-  (`Computer.jsx`: boot, icons, taskbar, browser + notes windows) and a website
-  inside the browser (`MiniSite.jsx`, its own back/forward history; project
-  cards link to the real routes). Scene sizes are `cqw` of `.desk__stage`, so it
-  scales as one picture; parallax is written as `--px/--py` CSS vars from a rAF
-  loop (no re-renders). The stage and screen use `overflow: clip`, not
-  `hidden`, so focusing a field on the screen can't scroll the scene. Styles
-  use `desk__*`, `os__*` and `site__*` prefixes.
-- **Branding**: AtsiWorks, with a garage / JDM feel — near-black background,
-  the logo's red (`--accent: #e8231f`) and cream (`--cream`) instead of pure
-  white, condensed italic uppercase headings (`--font-display`: Fira Sans
-  Extra Condensed, chosen because it has Greek glyphs — Anton does not) and
-  decorative katakana (`--font-jp`, class `.jp`). Fonts load from Google Fonts
-  in `index.html`. Logo files live in `public/brand/` (made from the uploaded
-  logo: full logo, `AW-` mark, round badge, Instagram banner, favicon); brand
-  constants and `brandAsset()` (adds the Pages base path) are in
-  `src/lib/brand.js`, along with `SOCIALS` (Instagram, TikTok, Facebook — rendered
-with the inline-SVG `SocialIcon.jsx` in the footer, Home and About). The home page (`Home.jsx`, `aw-*` classes) is
-  full-bleed: `Layout.jsx` treats `/` as wide with an exact match, because
-  `'/'` would match every route in the `endsWith` test. `Layout.jsx` also
-  renders a red `.wipe` panel keyed on the pathname, so it replays on every
-  route change.
+- **Garage (`/desk`: `src/pages/Desk.jsx` + `src/components/desk/`)**: a
+  first-person scene at a workbench in the AtsiWorks garage — block wall,
+  roller door whose windows show the sky for the real time of day, neon sign,
+  pegboard, and three cars under covers (KE70, EG5, E36, drawn by
+  `components/atsiworks/CarArt.jsx`). The monitor runs a tiny OS
+  (`Computer.jsx`: boot, icons, taskbar, browser + notes windows); the
+  browser (`MiniSite.jsx`, own back/forward history) shows the AtsiWorks site.
+  Three views: normal, **Lean in** (CSS zoom onto the monitor; the transform
+  origin/translate in `.desk__scene--zoomed` must match the monitor's
+  position) and **Full screen** (navigates to `/atsiworks/<same page>`).
+  Scene sizes are `cqw` of `.desk__stage`, so it scales as one picture;
+  parallax is written as `--px/--py` CSS vars from a rAF loop (no
+  re-renders). The stage and screen use `overflow: clip`, not `hidden`, so
+  focusing a field on the screen can't scroll the scene. Styles use `desk__*`,
+  `os__*` and `site__*` prefixes.
+- **AtsiWorks site (`/atsiworks/*`: `src/pages/AtsiWorks.jsx` +
+  `src/components/atsiworks/AtsiSite.jsx`)**: the garage crew's own site, in
+  **English** — cars (one page each), events, gallery with lightbox,
+  socials. Only this site carries the AtsiWorks look (black/red/cream,
+  condensed italic display font, katakana); the rest of the app keeps its own
+  theme. `AtsiSite` runs in two modes: `embed` (inside the garage monitor,
+  navigation is state) and `full` (its route is outside `Layout`, navigation
+  is the URL; "Lean back" returns to `/desk` with `{ sitePath, skipBoot }` in
+  router state). All its sizes are `em`, so the embed scales with the screen;
+  its styles are `aws-*` with their own tokens on `.aws`. Content (cars,
+  specs, events, photo lists) lives in `src/lib/atsiworks/content.js`;
+  photos go in `public/atsiworks/{cars,events}/<id>/`. Brand constants,
+  socials and `brandAsset()` are in `src/lib/brand.js`; logo files in
+  `public/brand/`. Fonts load from Google Fonts in `index.html`.
 - **Styling**: no CSS framework — plain CSS in `src/index.css` with design
-  tokens defined as CSS custom properties in `:root`: the AtsiWorks black/red
-  palette (token names kept from the earlier theme, so every feature picked
-  it up), a cyan secondary for data, a dense spacing scale
+  tokens defined as CSS custom properties in `:root`: a slate-based dark
+  palette, a violet accent with a cyan secondary, a dense spacing scale
   (`--sp-1`…`--sp-6`), elevation (`--shadow-1`…`--shadow-3`) and `--ease`.
   A global `:focus-visible` ring and a `prefers-reduced-motion` block live
   next to the tokens. Part icons are inline SVG (`PartIcon.jsx`) — no emoji.

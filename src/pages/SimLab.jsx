@@ -223,7 +223,7 @@ export default function SimLab() {
   const telemetry = telemetrySnapshot(telRef.current)
 
   return (
-    <div className="lab" lang="el">
+    <div className="lab">
       <section className="lab__welcome" aria-labelledby="lab-title">
         <div className="lab__welcome-copy">
           <span className="lab__eyebrow">SIM RACING · ARDUINO</span>
