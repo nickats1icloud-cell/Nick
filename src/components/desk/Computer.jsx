@@ -11,12 +11,12 @@ const NOTES_KEY = 'nick.desk.notes'
 
 const APPS = {
   browser: { title: 'Browser — atsiworks.gr', icon: 'browser', label: 'Browser' },
-  notes: { title: 'Σημειώσεις', icon: 'notes', label: 'Σημειώσεις' },
+  notes: { title: 'Notes', icon: 'notes', label: 'Notes' },
 }
 
 function readNotes() {
   try {
-    return localStorage.getItem(NOTES_KEY) ?? 'Λίστα:\n- Ρύθμιση FFB\n- Νέο button box\n- Επεισόδιο Πέμπτης'
+    return localStorage.getItem(NOTES_KEY) ?? 'To do:\n- Tune FFB\n- New button box\n- Record Thursday episode'
   } catch {
     return ''
   }
@@ -72,8 +72,8 @@ export default function Computer({ now }) {
 
   const togglePower = () => setPower((p) => (p === 'off' ? 'booting' : 'off'))
 
-  const time = now.toLocaleTimeString('el-GR', { hour: '2-digit', minute: '2-digit' })
-  const date = now.toLocaleDateString('el-GR', { day: 'numeric', month: 'short' })
+  const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  const date = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
 
   const renderWindow = (id) => {
     if (wins[id] === 'closed') return null
@@ -91,10 +91,10 @@ export default function Computer({ now }) {
             {APPS[id].title}
           </span>
           <span className="os__ctrls">
-            <button type="button" onClick={() => setWin(id, 'min')} aria-label="Ελαχιστοποίηση">
+            <button type="button" onClick={() => setWin(id, 'min')} aria-label="Minimise">
               –
             </button>
-            <button type="button" onClick={() => setWin(id, 'closed')} aria-label="Κλείσιμο" className="os__close">
+            <button type="button" onClick={() => setWin(id, 'closed')} aria-label="Close" className="os__close">
               ×
             </button>
           </span>
@@ -107,7 +107,7 @@ export default function Computer({ now }) {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             spellCheck={false}
-            aria-label="Σημειώσεις"
+            aria-label="Notes"
           />
         )}
       </section>
@@ -168,7 +168,7 @@ export default function Computer({ now }) {
         type="button"
         className={`os__power${power === 'off' ? '' : ' os__power--on'}`}
         onClick={togglePower}
-        aria-label={power === 'off' ? 'Άναψε την οθόνη' : 'Σβήσε την οθόνη'}
+        aria-label={power === 'off' ? 'Turn the screen on' : 'Turn the screen off'}
         title="Power"
       />
     </>

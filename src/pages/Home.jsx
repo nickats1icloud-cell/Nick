@@ -1,22 +1,23 @@
 import { Link } from 'react-router-dom'
-import { BRAND_JP, INSTAGRAM_HANDLE, INSTAGRAM_URL, brandAsset } from '../lib/brand.js'
+import SocialIcon from '../components/SocialIcon.jsx'
+import { BRAND_JP, SOCIALS, brandAsset } from '../lib/brand.js'
 
-/** Τα έργα της αρχικής — κάθε κάρτα ανοίγει την πραγματική σελίδα. */
+/** Home page projects — each card opens the real page. */
 const PROJECTS = [
   {
     to: '/dashboard',
     num: '01',
     jp: 'メーター',
-    title: 'Ψηφιακό καντράν',
-    body: 'Στροφόμετρο, ταχύμετρο, boost, λάδι και warning lights σε στιλ Civic EK — με προσομοίωση που οδηγείς.',
-    tag: 'Καντράν',
+    title: 'Digital dashboard',
+    body: 'Tacho, speedo, boost, oil and warning lights in Civic EK style — with a simulation you actually drive.',
+    tag: 'Gauges',
   },
   {
     to: '/lab',
     num: '02',
     jp: 'ガレージ',
-    title: 'Εργαστήριο Arduino',
-    body: 'Button box, πεντάλ, rev lights: καλωδίωσέ τα εικονικά, δοκίμασέ τα και κατέβασε έτοιμο σκίτσο.',
+    title: 'Arduino lab',
+    body: 'Button boxes, pedals, rev lights: wire them up virtually, test them, then download a ready-to-flash sketch.',
     tag: 'Hardware',
   },
   {
@@ -24,16 +25,16 @@ const PROJECTS = [
     num: '03',
     jp: 'ラジオ',
     title: 'Podcast coach',
-    body: 'Ανάλυση RSS και απομαγνητοφώνησης, με συμβουλές παρουσίασης στα ελληνικά.',
+    body: 'Analyses the RSS feed and episode transcripts of a Greek sim racing podcast and coaches the delivery.',
     tag: 'Podcast',
   },
   {
     to: '/desk',
     num: '04',
     jp: 'デスク',
-    title: 'Το γραφείο',
-    body: 'Κάτσε στην καρέκλα: ένα γραφείο σε πρώτο πρόσωπο με υπολογιστή που τρέχει το δικό του site.',
-    tag: 'Εμπειρία',
+    title: 'The desk',
+    body: 'Take a seat: a first-person desk with a computer that runs its own little website.',
+    tag: 'Experience',
   },
 ]
 
@@ -53,27 +54,27 @@ export default function Home() {
           <img
             className="aw-hero__logo"
             src={brandAsset('atsiworks-logo.webp')}
-            alt="AtsiWorks: το σήμα AW- με την επιγραφή ATSI WORKS"
+            alt="AtsiWorks: the AW- mark above the words ATSI WORKS"
             width="900"
             height="655"
           />
-          <h1 className="aw-hero__title">Από το γκαράζ στην πίστα.</h1>
+          <h1 className="aw-hero__title">From the garage to the grid.</h1>
           <p className="aw-hero__sub">
-            Καντράν, button boxes, πεντάλ και ένα podcast — όλα στημένα, δοκιμασμένα και
-            οδηγημένα στο ίδιο rig.
+            Dashboards, button boxes, pedals and a podcast — all built, tested and driven on the
+            same rig.
           </p>
           <div className="aw-hero__cta">
-            <a href="#erga" className="aw-btn aw-btn--red">
-              Δες τα έργα
+            <a href="#projects" className="aw-btn aw-btn--red">
+              See the builds
             </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="aw-btn aw-btn--ghost">
-              {INSTAGRAM_HANDLE}
+            <a href="#follow" className="aw-btn aw-btn--ghost">
+              Follow us
             </a>
           </div>
         </div>
       </section>
 
-      {/* ── Διαγώνια κόκκινη ταινία ───────────────────────── */}
+      {/* ── Diagonal red band ─────────────────────────────── */}
       <div className="aw-marquee" aria-hidden="true">
         <div className="aw-marquee__track">
           {[...MARQUEE, ...MARQUEE].map((w, i) => (
@@ -84,16 +85,16 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── 01 Έργα ────────────────────────────────────────── */}
-      <section className="aw-section" id="erga">
+      {/* ── 01 Projects ───────────────────────────────────── */}
+      <section className="aw-section" id="projects">
         <header className="aw-section__head">
           <span className="aw-section__num">01</span>
           <div>
             <p className="aw-section__jp jp">プロジェクト</p>
-            <h2 className="aw-section__title">Τα έργα</h2>
+            <h2 className="aw-section__title">The builds</h2>
           </div>
         </header>
-        <p className="aw-section__lead">Όλα τρέχουν στον browser. Διάλεξε ένα και ξεκίνα.</p>
+        <p className="aw-section__lead">Everything runs right here in the browser. Pick one and go.</p>
 
         <div className="aw-cards">
           {PROJECTS.map((p) => (
@@ -107,56 +108,64 @@ export default function Home() {
               <span className="aw-card__tag">{p.tag}</span>
               <h3 className="aw-card__title">{p.title}</h3>
               <p className="aw-card__body">{p.body}</p>
-              <span className="aw-card__go">Άνοιγμα →</span>
+              <span className="aw-card__go">Open →</span>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ── 02 Η φιλοσοφία ─────────────────────────────────── */}
+      {/* ── 02 How we work ────────────────────────────────── */}
       <section className="aw-section">
         <header className="aw-section__head">
           <span className="aw-section__num">02</span>
           <div>
             <p className="aw-section__jp jp">哲学</p>
-            <h2 className="aw-section__title">Πώς δουλεύουμε</h2>
+            <h2 className="aw-section__title">How we work</h2>
           </div>
         </header>
         <div className="aw-pillars">
           <div>
-            <strong>Σχεδίασε</strong>
-            <p>Κάθε κατασκευή ξεκινά στο εργαστήριο: εξαρτήματα, καλωδίωση, έλεγχος κανόνων.</p>
+            <strong>Design</strong>
+            <p>Every build starts in the lab: parts, wiring and a design rule check.</p>
           </div>
           <div>
-            <strong>Δοκίμασε</strong>
-            <p>Η προσομοίωση δείχνει debounce, θόρυβο ADC και χρόνο loop πριν πιάσεις κολλητήρι.</p>
+            <strong>Test</strong>
+            <p>The simulation shows debounce, ADC noise and loop timing before you pick up a soldering iron.</p>
           </div>
           <div>
-            <strong>Οδήγησε</strong>
-            <p>Ό,τι βγαίνει από εδώ περνά πρώτα από το δικό μας rig. Αν δεν αντέχει, δεν ανεβαίνει.</p>
+            <strong>Drive</strong>
+            <p>Everything here runs on our own rig first. If it doesn&apos;t hold up, it doesn&apos;t ship.</p>
           </div>
         </div>
       </section>
 
-      {/* ── 03 Instagram ───────────────────────────────────── */}
-      <section className="aw-section">
+      {/* ── 03 Socials ────────────────────────────────────── */}
+      <section className="aw-section" id="follow">
         <header className="aw-section__head">
           <span className="aw-section__num">03</span>
           <div>
             <p className="aw-section__jp jp">メディア</p>
-            <h2 className="aw-section__title">Ακολούθησε το γκαράζ</h2>
+            <h2 className="aw-section__title">Follow the garage</h2>
           </div>
         </header>
-        <p className="aw-section__lead">Νέα builds, δοκιμές και επεισόδια ανεβαίνουν πρώτα εκεί.</p>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="aw-follow">
-          <img
-            src={brandAsset('atsiworks-ig.jpg')}
-            alt={`AtsiWorks στο Instagram: ${INSTAGRAM_HANDLE}`}
-            width="1000"
-            height="133"
-            loading="lazy"
-          />
-        </a>
+        <p className="aw-section__lead">New builds, tests and episodes land here first.</p>
+
+        <div className="aw-socials">
+          {SOCIALS.map((s) => (
+            <a key={s.id} href={s.url} target="_blank" rel="noopener" className={`aw-social aw-social--${s.id}`}>
+              <span className="aw-social__icon">
+                <SocialIcon id={s.id} size={30} />
+              </span>
+              <span className="aw-social__text">
+                <strong>{s.label}</strong>
+                <span>{s.handle}</span>
+              </span>
+              <span className="aw-social__go" aria-hidden="true">
+                →
+              </span>
+            </a>
+          ))}
+        </div>
       </section>
     </div>
   )

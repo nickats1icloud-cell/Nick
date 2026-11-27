@@ -19,8 +19,13 @@ three features:
   parses the show's RSS feed and an episode transcript, scores both, and
   produces concrete Greek-language presentation advice.
 
-The README, in-code comments, and UI copy are in Greek — match that language
-when writing user-facing strings or comments in this codebase.
+Language: the public-facing site is in **English** — the shell (navbar,
+footer), Home, About, Desk (and its mini-site), 404 and the Dashboard; `<html
+lang="en">`. The Lab (`/lab`, `/lab/wiring`) and the Podcast coach (which
+analyses Greek speech) are still in Greek; their root elements carry
+`lang="el"` so uppercase Greek titles drop their accents correctly. The README
+and in-code comments are mostly Greek — match the surrounding language of the
+file you're editing.
 
 ## Sub-projects
 
@@ -213,7 +218,8 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
   in `index.html`. Logo files live in `public/brand/` (made from the uploaded
   logo: full logo, `AW-` mark, round badge, Instagram banner, favicon); brand
   constants and `brandAsset()` (adds the Pages base path) are in
-  `src/lib/brand.js`. The home page (`Home.jsx`, `aw-*` classes) is
+  `src/lib/brand.js`, along with `SOCIALS` (Instagram, TikTok, Facebook — rendered
+with the inline-SVG `SocialIcon.jsx` in the footer, Home and About). The home page (`Home.jsx`, `aw-*` classes) is
   full-bleed: `Layout.jsx` treats `/` as wide with an exact match, because
   `'/'` would match every route in the `endsWith` test. `Layout.jsx` also
   renders a red `.wipe` panel keyed on the pathname, so it replays on every

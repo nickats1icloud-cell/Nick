@@ -94,7 +94,7 @@ export default function WiringLab() {
   const selectedNode = build.nodes.find((n) => n.id === selectedId) || null
 
   return (
-    <div className="wire">
+    <div className="wire" lang="el">
       <header className="wire__bar">
         <div className="wire__bar-left">
           <Link to="/lab" className="btn btn--ghost wire__back">

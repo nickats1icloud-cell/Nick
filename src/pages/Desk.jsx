@@ -154,8 +154,8 @@ export default function Desk() {
                 className="desk__lamp-head"
                 onClick={() => setLamp((v) => !v)}
                 aria-pressed={lamp}
-                aria-label={lamp ? 'Σβήσε το φωτιστικό' : 'Άναψε το φωτιστικό'}
-                title="Φωτιστικό"
+                aria-label={lamp ? 'Turn the lamp off' : 'Turn the lamp on'}
+                title="Lamp"
               />
             </div>
 
@@ -176,7 +176,7 @@ export default function Desk() {
                 <div className="desk__sticky" aria-hidden="true">
                   Backup
                   <br />
-                  την Παρασκευή!
+                  on Friday!
                 </div>
               </div>
             </div>
@@ -215,16 +215,16 @@ export default function Desk() {
 
         <div className="desk__hud">
           <button type="button" className="desk__hud-btn" onClick={() => setZoomed((z) => !z)}>
-            {zoomed ? '↙ Γείρε πίσω' : '↗ Πλησίασε την οθόνη'}
+            {zoomed ? '↙ Lean back' : '↗ Lean in to the screen'}
           </button>
           <button type="button" className="desk__hud-btn" onClick={() => setLamp((v) => !v)}>
-            {lamp ? 'Σβήσε το φως' : 'Άναψε το φως'}
+            {lamp ? 'Lights off' : 'Lights on'}
           </button>
         </div>
       </div>
       <p className="desk__hint">
-        Κούνησε το ποντίκι για να «γυρίσεις το κεφάλι». Πάτα πλήκτρα και δες το πληκτρολόγιο,
-        κλικ στο φωτιστικό για φως, <kbd>Esc</kbd> για να γείρεις πίσω.
+        Move the mouse to look around. Press keys and watch the keyboard, click the lamp for
+        light, <kbd>Esc</kbd> to lean back.
       </p>
     </div>
   )

@@ -2,43 +2,43 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 /**
- * Το website που τρέχει μέσα στον browser της οθόνης. Έχει δικό του μικρό
- * «ιστορικό» (πίσω/μπροστά) και μπάρα διευθύνσεων· οι κάρτες έργων ανοίγουν τις
- * πραγματικές σελίδες της εφαρμογής.
+ * The website running inside the on-screen browser. It keeps its own small
+ * back/forward history and address bar; project cards open the real pages of
+ * the app.
  */
 
 const PAGES = {
-  home: { path: '', label: 'Αρχική' },
-  projects: { path: 'erga', label: 'Έργα' },
-  about: { path: 'sxetika', label: 'Σχετικά' },
-  contact: { path: 'epikoinonia', label: 'Επικοινωνία' },
+  home: { path: '', label: 'Home' },
+  projects: { path: 'builds', label: 'Builds' },
+  about: { path: 'about', label: 'About' },
+  contact: { path: 'contact', label: 'Contact' },
 }
 
 const PROJECTS = [
   {
     to: '/dashboard',
-    title: 'Ψηφιακό καντράν',
-    body: 'Όργανα στιλ Civic EK με προσομοίωση: γκάζι, φρένο, ταχύτητες, warning lights.',
+    title: 'Digital dashboard',
+    body: 'Civic EK style gauges with a simulation: throttle, brake, gears, warning lights.',
     tag: 'React · SVG',
     color: '#f59e0b',
   },
   {
     to: '/lab',
-    title: 'Εργαστήριο Arduino',
-    body: 'Σχεδίασε button box ή πεντάλ, δες την καλωδίωση και κατέβασε έτοιμο σκίτσο.',
+    title: 'Arduino lab',
+    body: 'Design a button box or pedals, check the wiring and download a ready sketch.',
     tag: 'Hardware',
     color: '#34d399',
   },
   {
     to: '/podcast',
     title: 'Podcast coach',
-    body: 'Ανάλυση RSS και απομαγνητοφώνησης με συμβουλές παρουσίασης στα ελληνικά.',
-    tag: 'Ήχος · Λόγος',
+    body: 'RSS and transcript analysis with presentation tips for a Greek podcast.',
+    tag: 'Audio · Voice',
     color: '#ff4d47',
   },
 ]
 
-const SKILLS = ['Sim racing', 'React', 'Arduino', 'Ηλεκτρονικά', 'Podcasting', 'Telemetry']
+const SKILLS = ['Sim racing', 'React', 'Arduino', 'Electronics', 'Podcasting', 'Telemetry']
 
 export default function MiniSite() {
   const [hist, setHist] = useState({ stack: ['home'], i: 0 })
@@ -60,18 +60,18 @@ export default function MiniSite() {
   return (
     <div className="site">
       <div className="site__chrome">
-        <button type="button" onClick={() => step(-1)} disabled={hist.i === 0} aria-label="Πίσω">
+        <button type="button" onClick={() => step(-1)} disabled={hist.i === 0} aria-label="Back">
           ‹
         </button>
         <button
           type="button"
           onClick={() => step(1)}
           disabled={hist.i === hist.stack.length - 1}
-          aria-label="Μπροστά"
+          aria-label="Forward"
         >
           ›
         </button>
-        <button type="button" onClick={() => go('home')} aria-label="Αρχική">
+        <button type="button" onClick={() => go('home')} aria-label="Home">
           ⌂
         </button>
         <div className="site__url">
@@ -104,20 +104,20 @@ export default function MiniSite() {
             <header className="site__hero">
               <p className="site__eyebrow">Sim racing · Maker · Podcast</p>
               <h1>
-                Χτίζω τα δικά μου
+                Building our own
                 <br />
-                <em>εργαλεία για την πίστα.</em>
+                <em>gear for the track.</em>
               </h1>
               <p>
-                Καντράν, button boxes, πεντάλ και ένα podcast για όσους ζουν πίσω από ένα τιμόνι —
-                έστω κι αν αυτό είναι βιδωμένο σε ένα γραφείο.
+                Dashboards, button boxes, pedals and a podcast for people who live behind a wheel —
+                even if it&apos;s clamped to a desk.
               </p>
               <div className="site__cta">
                 <button type="button" className="site__btn" onClick={() => go('projects')}>
-                  Δες τα έργα
+                  See the builds
                 </button>
                 <button type="button" className="site__btn site__btn--ghost" onClick={() => go('contact')}>
-                  Γράψε μου
+                  Get in touch
                 </button>
               </div>
             </header>
@@ -125,29 +125,29 @@ export default function MiniSite() {
             <section className="site__stats">
               <div>
                 <strong>3</strong>
-                <span>ενεργά έργα</span>
+                <span>active builds</span>
               </div>
               <div>
                 <strong>1:58.4</strong>
-                <span>καλύτερος γύρος Spa</span>
+                <span>best lap at Spa</span>
               </div>
               <div>
                 <strong>24/7</strong>
-                <span>στο γραφείο</span>
+                <span>in the garage</span>
               </div>
             </section>
 
             <section className="site__section">
-              <h2>Τελευταία νέα</h2>
+              <h2>Latest news</h2>
               <ul className="site__news">
                 <li>
-                  <time>Νοέ</time> Νέο preset button box με 12 κουμπιά και 2 encoders στο εργαστήριο.
+                  <time>Nov</time> New button box preset in the lab: 12 buttons and 2 encoders.
                 </li>
                 <li>
-                  <time>Οκτ</time> Το καντράν απέκτησε turbo boost και θερμοκρασία λαδιού.
+                  <time>Oct</time> The dashboard gained turbo boost and oil temperature.
                 </li>
                 <li>
-                  <time>Σεπ</time> Ο podcast coach διαβάζει πλέον αρχεία SRT και WebVTT.
+                  <time>Sep</time> The podcast coach now reads SRT and WebVTT files.
                 </li>
               </ul>
             </section>
@@ -156,8 +156,8 @@ export default function MiniSite() {
 
         {page === 'projects' && (
           <section className="site__section">
-            <h2>Έργα</h2>
-            <p className="site__lead">Όλα τρέχουν εδώ, στον browser — κλικ για να τα ανοίξεις «στα αλήθεια».</p>
+            <h2>Builds</h2>
+            <p className="site__lead">Everything runs right here in the browser — click to open the real thing.</p>
             <div className="site__cards">
               {PROJECTS.map((p) => (
                 <article key={p.to} className="site__card" style={{ '--c': p.color }}>
@@ -165,7 +165,7 @@ export default function MiniSite() {
                   <h3>{p.title}</h3>
                   <p>{p.body}</p>
                   <Link to={p.to} className="site__more">
-                    Άνοιγμα →
+                    Open →
                   </Link>
                 </article>
               ))}
@@ -175,28 +175,28 @@ export default function MiniSite() {
 
         {page === 'about' && (
           <section className="site__section">
-            <h2>Σχετικά</h2>
+            <h2>About</h2>
             <p className="site__lead">
-              Ξεκίνησα με ένα τιμόνι στο γραφείο και κατέληξα με κολλητήρι, Arduino και μικρόφωνο.
-              Ό,τι φτιάχνω εδώ το δοκιμάζω πρώτα στο δικό μου rig.
+              It started with a wheel on a desk and ended with a soldering iron, an Arduino and a
+              microphone. Everything built here gets tested on our own rig first.
             </p>
             <div className="site__chips">
               {SKILLS.map((s) => (
                 <span key={s}>{s}</span>
               ))}
             </div>
-            <blockquote className="site__quote">«Ένα δέκατο του δευτερολέπτου είναι ολόκληρη ιστορία.»</blockquote>
+            <blockquote className="site__quote">“A tenth of a second is a whole story.”</blockquote>
           </section>
         )}
 
         {page === 'contact' && (
           <section className="site__section">
-            <h2>Επικοινωνία</h2>
+            <h2>Contact</h2>
             {sent ? (
               <div className="site__sent">
-                Ευχαριστώ! Το μήνυμα «στάλθηκε» — αυτή είναι φόρμα επίδειξης, οπότε δεν έφυγε πουθενά.
+                Thanks! Message “sent” — this is a demo form, so it didn&apos;t actually go anywhere.
                 <button type="button" className="site__btn site__btn--ghost" onClick={() => setSent(false)}>
-                  Νέο μήνυμα
+                  New message
                 </button>
               </div>
             ) : (
@@ -208,26 +208,26 @@ export default function MiniSite() {
                 }}
               >
                 <label>
-                  Όνομα
-                  <input required placeholder="Το όνομά σου" />
+                  Name
+                  <input required placeholder="Your name" />
                 </label>
                 <label>
                   Email
                   <input required type="email" placeholder="you@example.com" />
                 </label>
                 <label>
-                  Μήνυμα
-                  <textarea required rows={3} placeholder="Τι έχεις στο μυαλό σου;" />
+                  Message
+                  <textarea required rows={3} placeholder="What's on your mind?" />
                 </label>
                 <button type="submit" className="site__btn">
-                  Αποστολή
+                  Send
                 </button>
               </form>
             )}
           </section>
         )}
 
-        <footer className="site__footer">© AtsiWorks · アツィワークス · φτιαγμένο στο γκαράζ</footer>
+        <footer className="site__footer">© AtsiWorks · アツィワークス · built in the garage</footer>
       </div>
     </div>
   )

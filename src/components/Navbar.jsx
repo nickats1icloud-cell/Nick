@@ -5,7 +5,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar__inner">
-        <NavLink to="/" className="navbar__brand" aria-label="AtsiWorks — αρχική">
+        <NavLink to="/" className="navbar__brand" aria-label="AtsiWorks home">
           <img src={brandAsset('atsiworks-mark.webp')} alt="" width="60" height="24" />
           <span className="navbar__word">
             Atsi<b>Works</b>
@@ -13,13 +13,13 @@ export default function Navbar() {
         </NavLink>
         <nav className="navbar__links">
           <NavLink to="/" end>
-            Αρχική
+            Home
           </NavLink>
-          <NavLink to="/dashboard">Καντράν</NavLink>
-          <NavLink to="/lab">Εργαστήριο</NavLink>
+          <NavLink to="/dashboard">Dashboard</NavLink>
+          <NavLink to="/lab">Lab</NavLink>
           <NavLink to="/podcast">Podcast</NavLink>
-          <NavLink to="/desk">Γραφείο</NavLink>
-          <NavLink to="/about">Σχετικά</NavLink>
+          <NavLink to="/desk">Desk</NavLink>
+          <NavLink to="/about">About</NavLink>
         </nav>
       </div>
     </header>

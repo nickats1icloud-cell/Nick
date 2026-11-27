@@ -1,4 +1,5 @@
-import { BRAND_JP, INSTAGRAM_HANDLE, INSTAGRAM_URL, brandAsset } from '../lib/brand.js'
+import SocialIcon from '../components/SocialIcon.jsx'
+import { BRAND_JP, SOCIALS, brandAsset } from '../lib/brand.js'
 
 export default function About() {
   return (
@@ -6,46 +7,47 @@ export default function About() {
       <img
         className="aw-about__badge"
         src={brandAsset('atsiworks-badge.jpg')}
-        alt="Το στρογγυλό σήμα της AtsiWorks"
+        alt="The round AtsiWorks badge"
         width="512"
         height="512"
       />
       <div>
         <p className="aw-eyebrow">
-          Σχετικά <span className="jp">{BRAND_JP}</span>
+          About <span className="jp">{BRAND_JP}</span>
         </p>
         <h1>AtsiWorks</h1>
         <p>
-          Η AtsiWorks είναι ένα γκαράζ για sim racing: εδώ σχεδιάζονται και δοκιμάζονται τα
-          εργαλεία που μπαίνουν στο rig, από ψηφιακά καντράν μέχρι button boxes και πεντάλ με
-          Arduino.
+          AtsiWorks is a sim racing garage: this is where the gear that goes into the rig gets
+          designed and tested, from digital dashboards to Arduino button boxes and pedals.
         </p>
         <p>
-          Δίπλα στις κατασκευές τρέχει και ένα ελληνόφωνο podcast για sim racing, με δικό του
-          εργαλείο που αναλύει κάθε επεισόδιο και προτείνει πώς να γίνει καλύτερο.
+          Alongside the builds runs a Greek-language sim racing podcast, with its own tool that
+          analyses every episode and suggests how to make the next one better.
         </p>
-        <h2>Τι θα βρεις εδώ</h2>
+        <h2>What you&apos;ll find here</h2>
         <ul>
           <li>
-            <strong>Καντράν</strong>: όργανα αυτοκινήτου με προσομοίωση που οδηγείς.
+            <strong>Dashboard</strong>: a car instrument cluster with a simulation you drive.
           </li>
           <li>
-            <strong>Εργαστήριο</strong>: σχεδίαση και δοκιμή κατασκευών Arduino.
+            <strong>Lab</strong>: design and test Arduino sim racing hardware.
           </li>
           <li>
-            <strong>Podcast</strong>: ανάλυση επεισοδίων και συμβουλές παρουσίασης.
+            <strong>Podcast</strong>: episode analysis and presentation coaching.
           </li>
           <li>
-            <strong>Γραφείο</strong>: το γκαράζ σε πρώτο πρόσωπο.
+            <strong>Desk</strong>: the garage in first person.
           </li>
         </ul>
-        <p>
-          Για νέα και builds:{' '}
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener">
-            {INSTAGRAM_HANDLE}
-          </a>{' '}
-          στο Instagram.
-        </p>
+        <h2>Find us</h2>
+        <div className="aw-about__socials">
+          {SOCIALS.map((s) => (
+            <a key={s.id} href={s.url} target="_blank" rel="noopener">
+              <SocialIcon id={s.id} size={18} />
+              {s.label}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )

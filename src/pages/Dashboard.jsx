@@ -108,7 +108,7 @@ export default function Dashboard() {
         <div className="dash__bars">
           <BarGauge
             icon="🌡"
-            label="ΝΕΡΟ"
+            label="COOLANT"
             value={v.coolant}
             min={40}
             max={125}
@@ -117,7 +117,7 @@ export default function Dashboard() {
           />
           <BarGauge
             icon="⛽"
-            label="ΚΑΥΣΙΜΟ"
+            label="FUEL"
             value={v.fuel}
             max={100}
             unit="%"
@@ -134,7 +134,7 @@ export default function Dashboard() {
           />
           <BarGauge
             icon="🛢"
-            label="ΛΑΔΙ"
+            label="OIL"
             value={v.oilPressure}
             max={6}
             unit="bar"
@@ -143,7 +143,7 @@ export default function Dashboard() {
           />
           <BarGauge
             icon="🔋"
-            label="ΤΑΣΗ"
+            label="VOLTS"
             value={v.voltage}
             min={11}
             max={15}
@@ -158,24 +158,24 @@ export default function Dashboard() {
       <div className="dash__controls">
         <div className="dash__pedals">
           <button className="pedal pedal--gas" {...hold(api.setThrottle)}>
-            ΓΚΑΖΙ
+            THROTTLE
           </button>
           <button className="pedal pedal--brake" {...hold(api.setBrake)}>
-            ΦΡΕΝΟ
+            BRAKE
           </button>
         </div>
         <div className="dash__switches">
-          <button className="switch" onClick={api.toggleLeft}>◀ Φλας</button>
-          <button className="switch" onClick={api.toggleRight}>Φλας ▶</button>
-          <button className="switch" onClick={api.toggleHighBeam}>Μεγάλη</button>
-          <button className="switch" onClick={api.toggleHandbrake}>Χειρόφρενο</button>
-          <button className="switch" onClick={api.toggleIgnition}>Μίζα</button>
-          <button className="switch" onClick={api.refuel}>Γέμισμα</button>
+          <button className="switch" onClick={api.toggleLeft}>◀ Signal</button>
+          <button className="switch" onClick={api.toggleRight}>Signal ▶</button>
+          <button className="switch" onClick={api.toggleHighBeam}>High beam</button>
+          <button className="switch" onClick={api.toggleHandbrake}>Handbrake</button>
+          <button className="switch" onClick={api.toggleIgnition}>Ignition</button>
+          <button className="switch" onClick={api.refuel}>Refuel</button>
           <button className="switch" onClick={api.resetTrip}>Reset trip</button>
         </div>
         <p className="dash__hint">
-          Πλήκτρα: <kbd>↑</kbd>/<kbd>W</kbd> γκάζι · <kbd>↓</kbd>/<kbd>S</kbd> φρένο ·
-          <kbd>A</kbd>/<kbd>D</kbd> φλας · <kbd>H</kbd> μεγάλη · <kbd>P</kbd> χειρόφρενο
+          Keys: <kbd>↑</kbd>/<kbd>W</kbd> throttle · <kbd>↓</kbd>/<kbd>S</kbd> brake ·
+          <kbd>A</kbd>/<kbd>D</kbd> signals · <kbd>H</kbd> high beam · <kbd>P</kbd> handbrake
         </p>
       </div>
     </div>
