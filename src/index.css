@@ -5501,3 +5501,554 @@ main > .aws-section:last-child {
   background: var(--aw-red);
   border-color: var(--aw-red);
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   AtsiWorks admin (/atsiworks/admin) — `awa-*`, με τα tokens του AtsiWorks.
+   ═══════════════════════════════════════════════════════════════════════ */
+.awa {
+  --aw-bg: #070707;
+  --aw-surface: #111;
+  --aw-surface-2: #181818;
+  --aw-border: #2a2a2a;
+  --aw-text: #f5efe2;
+  --aw-muted: #a8a29a;
+  --aw-cream: #f3ead7;
+  --aw-red: #e8231f;
+  --aw-red-hi: #ff3b33;
+  --aw-display: 'Fira Sans Extra Condensed', 'Arial Narrow', Impact, sans-serif;
+  min-height: 100svh;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--aw-text);
+  background: var(--aw-bg);
+}
+.awa h1,
+.awa h2,
+.awa h3 {
+  margin: 0 0 0.6em;
+  font-family: var(--aw-display);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--aw-cream);
+}
+.awa h1 {
+  font-size: 2.2rem;
+}
+.awa h2 {
+  font-size: 1.4rem;
+}
+.awa h3 {
+  margin-top: 1.2em;
+  font-size: 1.1rem;
+}
+.awa a {
+  color: inherit;
+}
+.awa input,
+.awa select,
+.awa textarea {
+  width: 100%;
+  padding: 0.55em 0.7em;
+  font: inherit;
+  color: var(--aw-text);
+  background: #0b0b0b;
+  border: 1px solid var(--aw-border);
+  border-radius: 4px;
+}
+.awa input:focus,
+.awa select:focus,
+.awa textarea:focus {
+  outline: none;
+  border-color: var(--aw-red);
+}
+.awa input[type='color'] {
+  height: 2.4em;
+  padding: 0.2em;
+}
+.awa input[type='checkbox'] {
+  width: auto;
+}
+.awa label {
+  display: grid;
+  gap: 0.3em;
+  font-size: 0.85rem;
+  color: var(--aw-muted);
+}
+.awa code {
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+  word-break: break-all;
+  background: #1b1b1b;
+  border-radius: 3px;
+}
+.awa-muted {
+  color: var(--aw-muted);
+}
+.awa-center {
+  text-align: center;
+}
+.awa-center-screen {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--aw-muted);
+}
+.awa-eyebrow {
+  margin: 0 0 0.4em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--aw-red);
+}
+.awa-btn {
+  display: inline-block;
+  padding: 0.6em 1.3em;
+  font-family: var(--aw-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aw-cream);
+  background: transparent;
+  border: 1px solid #3a3a3a;
+  cursor: pointer;
+  transform: skewX(-10deg);
+}
+.awa-btn:hover {
+  border-color: var(--aw-cream);
+}
+.awa-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.awa-btn--red {
+  color: #fff;
+  background: var(--aw-red);
+  border-color: var(--aw-red);
+}
+.awa-btn--red:hover {
+  background: var(--aw-red-hi);
+}
+.awa-btn--danger {
+  color: #fca5a5;
+  border-color: #5b1c1c;
+}
+.awa-btn--danger:hover {
+  color: #fff;
+  background: #7f1d1d;
+}
+.awa-link {
+  padding: 0;
+  font: inherit;
+  color: var(--aw-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.awa-link:hover {
+  color: var(--aw-cream);
+}
+.awa-pill {
+  display: inline-block;
+  margin-left: 0.5em;
+  padding: 0 0.5em;
+  font-size: 0.75em;
+  font-weight: 700;
+  color: #fff;
+  background: var(--aw-red);
+  border-radius: 999px;
+}
+
+/* Σύνδεση */
+.awa-login {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 2rem 1rem;
+  background: radial-gradient(ellipse 60% 50% at 50% 30%, rgba(232, 35, 31, 0.15), transparent 70%), var(--aw-bg);
+}
+.awa-login__box {
+  width: min(400px, 100%);
+  padding: 2rem;
+  background: var(--aw-surface);
+  border: 1px solid var(--aw-border);
+  border-top: 3px solid var(--aw-red);
+}
+.awa-login__box form {
+  display: grid;
+  gap: 0.9rem;
+}
+.awa-login__logo {
+  display: block;
+  width: 130px;
+  height: auto;
+  margin: 0 auto 1.2rem;
+}
+.awa-note {
+  padding: 0.6em 0.8em;
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.awa-error {
+  margin: 0.8rem 0 0;
+  color: #fca5a5;
+}
+.awa-step {
+  margin: 0;
+}
+.awa-step b {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  color: #fff;
+  background: var(--aw-red);
+  border-radius: 50%;
+}
+.awa-qr {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  padding: 0.6rem;
+  background: #fff;
+}
+.awa-qr img {
+  width: 180px;
+  height: 180px;
+}
+.awa-code {
+  font-family: ui-monospace, Menlo, monospace !important;
+  font-size: 1.6rem !important;
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+/* Κέλυφος εφαρμογής */
+.awa-app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+}
+.awa-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 1.2rem 0.8rem;
+  background: #0b0b0b;
+  border-right: 1px solid var(--aw-border);
+}
+.awa-side__logo img {
+  display: block;
+  width: 110px;
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+.awa-side__nav {
+  display: grid;
+  gap: 0.15rem;
+}
+.awa-side__nav button {
+  padding: 0.55em 0.8em;
+  font: inherit;
+  font-weight: 600;
+  color: var(--aw-muted);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.awa-side__nav button:hover {
+  color: var(--aw-cream);
+  background: #141414;
+}
+.awa-side__nav .is-active {
+  color: var(--aw-cream);
+  background: #161616;
+  border-left-color: var(--aw-red);
+}
+.awa-side__user {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: auto;
+  padding: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--aw-muted);
+  word-break: break-all;
+  border-top: 1px solid var(--aw-border);
+}
+.awa-side__user button {
+  justify-self: start;
+  padding: 0;
+  font: inherit;
+  color: var(--aw-cream);
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.awa-menu {
+  display: none;
+}
+.awa-main {
+  min-width: 0;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+.awa-main__head {
+  margin-bottom: 1.4rem;
+}
+.awa-maint {
+  margin-bottom: 1rem;
+  padding: 0.6em 1em;
+  font-weight: 700;
+  color: #111;
+  background: #f59e0b;
+}
+.awa-card {
+  margin-bottom: 1.2rem;
+  padding: 1.4rem;
+  background: var(--aw-surface);
+  border: 1px solid var(--aw-border);
+}
+.awa-form {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.awa-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+  align-items: end;
+}
+.awa-grid .is-wide {
+  grid-column: 1 / -1;
+}
+.awa-check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5em;
+  color: var(--aw-text) !important;
+  font-size: 0.95rem !important;
+}
+.awa-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+.awa-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+.awa-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.awa-tabs button {
+  padding: 0.4em 1.2em;
+  font-family: var(--aw-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--aw-muted);
+  background: var(--aw-surface);
+  border: 1px solid var(--aw-border);
+  cursor: pointer;
+  transform: skewX(-10deg);
+}
+.awa-tabs .is-active {
+  color: #fff;
+  background: var(--aw-red);
+  border-color: var(--aw-red);
+}
+.awa-carprev {
+  width: min(420px, 100%);
+}
+.awa-carprev svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.awa-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+.awa-stat {
+  display: grid;
+  padding: 1.2rem 1.4rem;
+  font: inherit;
+  text-align: left;
+  color: var(--aw-muted);
+  background: var(--aw-surface);
+  border: 1px solid var(--aw-border);
+  border-left: 3px solid var(--aw-red);
+  cursor: pointer;
+}
+.awa-stat strong {
+  font-family: var(--aw-display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--aw-cream);
+}
+.awa-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.awa-table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+.awa-table td {
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--aw-border);
+  vertical-align: middle;
+}
+.awa-table td:last-child {
+  text-align: right;
+}
+.awa-table select {
+  width: auto;
+}
+
+/* Φωτογραφίες */
+.awa-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 0.8rem;
+  width: 100%;
+}
+.awa-drop {
+  display: grid !important;
+  place-content: center;
+  justify-items: center;
+  gap: 0.3rem !important;
+  min-height: 150px;
+  padding: 1rem;
+  text-align: center;
+  border: 2px dashed #3a3a3a;
+  cursor: pointer;
+}
+.awa-drop:hover {
+  border-color: var(--aw-red);
+}
+.awa-drop.is-busy {
+  cursor: progress;
+}
+.awa-drop input {
+  display: none;
+}
+.awa-drop strong {
+  color: var(--aw-cream);
+}
+.awa-drop span {
+  font-size: 0.75rem;
+}
+.awa-photo {
+  position: relative;
+  margin: 0;
+  background: #0b0b0b;
+  border: 1px solid var(--aw-border);
+}
+.awa-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.awa-photo input {
+  border: 0 !important;
+  border-top: 1px solid var(--aw-border) !important;
+  border-radius: 0 !important;
+  font-size: 0.8rem !important;
+}
+.awa-x {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.awa-x:hover {
+  background: var(--aw-red);
+}
+
+.awa-toast {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 50;
+  max-width: min(420px, calc(100vw - 2.4rem));
+  padding: 0.8em 1.1em;
+  font-weight: 600;
+  color: #fff;
+  background: #14532d;
+  border-left: 4px solid #34d399;
+  box-shadow: var(--shadow-3);
+  animation: os-fade 0.25s ease-out;
+}
+.awa-toast--bad {
+  background: #450a0a;
+  border-left-color: var(--aw-red);
+}
+
+@media (max-width: 800px) {
+  .awa-app {
+    grid-template-columns: 1fr;
+  }
+  .awa-side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    width: 250px;
+    transform: translateX(-100%);
+    transition: transform 0.3s var(--ease);
+  }
+  .awa-side.is-open {
+    transform: none;
+    box-shadow: var(--shadow-3);
+  }
+  .awa-menu {
+    position: fixed;
+    top: 0.8rem;
+    right: 0.8rem;
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.3rem;
+    color: #fff;
+    background: var(--aw-red);
+    border: 0;
+    cursor: pointer;
+  }
+}

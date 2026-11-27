@@ -44,11 +44,12 @@ const MODELS = {
     wheels: [88, 320],
     body:
       'M16,104 L16,86 Q16,77 28,76 L104,72 L146,49 Q151,46 160,46 L250,46 Q262,46 270,53 L320,71 L376,77 Q386,79 386,90 L386,104 Q386,108 380,108 L346,108 A26,26 0 0 0 294,108 L114,108 A26,26 0 0 0 62,108 L22,108 Q16,108 16,104 Z',
+    // κουπέ: μία μεγάλη πόρτα και μικρό πίσω πλαϊνό τζάμι
     glass: [
-      'M112,72 L148,52 Q152,50 160,50 L200,50 L200,72 Z',
-      'M206,50 L248,50 Q258,50 265,56 L306,72 L206,72 Z',
+      'M112,72 L148,52 Q152,50 160,50 L178,50 L178,72 Z',
+      'M184,50 L248,50 Q258,50 265,56 L306,72 L184,72 Z',
     ],
-    doors: [203, 136, 268],
+    doors: [180, 270],
     belt: 'M18,88 L384,90',
   },
 }
@@ -87,7 +88,7 @@ export default function CarArt({ model, covered = false, paint = '#c8c8c8', tag,
         </linearGradient>
         {/* Η κουκούλα κόβεται διαγώνια στη μπροστινή-κάτω γωνία (σηκωμένη). */}
         <clipPath id={`k${uid}`}>
-          <polygon points={`-10,-10 410,-10 410,70 ${front - 36},134 -10,134`} />
+          <polygon points={`-10,-10 410,-10 410,50 ${front - 62},134 -10,134`} />
         </clipPath>
       </defs>
 
@@ -98,7 +99,9 @@ export default function CarArt({ model, covered = false, paint = '#c8c8c8', tag,
       {m.glass.map((d) => (
         <path key={d} d={d} fill="#1b222c" stroke="rgba(0,0,0,0.5)" strokeWidth="1" />
       ))}
-      <path d={m.belt} stroke="rgba(0,0,0,0.25)" strokeWidth="1.4" fill="none" />
+      {/* λεπτή ανταύγεια στο περίγραμμα, ώστε και το μαύρο E36 να διαβάζεται σε σκούρο φόντο */}
+      <path d={m.body} stroke="rgba(255,255,255,0.16)" strokeWidth="0.9" fill="none" />
+      <path d={m.belt} stroke="rgba(255,255,255,0.1)" strokeWidth="1.4" fill="none" />
       {m.doors.map((x) => (
         <line key={x} x1={x} y1="72" x2={x - 2} y2="104" stroke="rgba(0,0,0,0.3)" strokeWidth="1.2" />
       ))}
@@ -136,7 +139,7 @@ export default function CarArt({ model, covered = false, paint = '#c8c8c8', tag,
       {covered && (
         /* η σηκωμένη άκρη της κουκούλας */
         <path
-          d={`M${front - 38},126 Q${front - 4},104 ${m.x1 + 2},70`}
+          d={`M${front - 64},126 Q${front - 14},92 ${m.x1 + 2},50`}
           stroke="#2a2c31"
           strokeWidth="4"
           strokeLinecap="round"

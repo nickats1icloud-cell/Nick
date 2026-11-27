@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import CarArt from './CarArt.jsx'
 import SocialIcon from '../SocialIcon.jsx'
 import { BRAND_JP, SOCIALS, brandAsset } from '../../lib/brand.js'
-import { CARS, EVENTS, SPEC_LABELS, allPhotos, photoUrl } from '../../lib/atsiworks/content.js'
+import { SPEC_LABELS, allPhotos } from '../../lib/atsiworks/content.js'
+import useAtsiContent from '../../hooks/useAtsiContent.js'
 
 /**
  * Το site AtsiWorks (στα αγγλικά). Τρέχει σε δύο τρόπους:
@@ -96,7 +97,11 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
     )
 
   const [section, sub] = path.split('/')
-  const photos = allPhotos()
+  const content = useAtsiContent()
+  const { cars: CARS, events: EVENTS, settings } = content
+  const photos = allPhotos(content)
+  // Οι σύνδεσμοι social έρχονται από τις ρυθμίσεις (admin → Κείμενα & social).
+  const socials = SOCIALS.map((s) => ({ ...s, url: settings.socials?.[s.id] || s.url }))
 
   const Gallery = ({ list, slots = 6 }) =>
     list.length ? (
@@ -137,7 +142,7 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
 
   const Socials = () => (
     <div className="aws-socials">
-      {SOCIALS.map((s) => (
+      {socials.map((s) => (
         <a key={s.id} href={s.url} target="_blank" rel="noopener" className="aws-social">
           <span className="aws-social__icon">
             <SocialIcon id={s.id} size={26} />
@@ -167,7 +172,7 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
               {e.place && <p className="aws-event__place">{e.place}</p>}
               {e.summary && <p>{e.summary}</p>}
               <Gallery
-                list={e.photos.map((p) => ({ ...p, src: photoUrl('events', e.id, p.file) }))}
+                list={e.photos}
                 slots={3}
               />
             </article>
@@ -215,7 +220,7 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
         </section>
         <section className="aws-section">
           <SectionHead num="02" jp="写真" title="Photos" />
-          <Gallery list={car.photos.map((p) => ({ ...p, src: photoUrl('cars', car.id, p.file) }))} />
+          <Gallery list={car.photos} />
         </section>
       </>
     ) : (
@@ -260,7 +265,7 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
             アツィ
           </div>
           <div className="aws-hero__inner">
-            <p className="aws-eyebrow">JDM · Euro · Garage culture</p>
+            <p className="aws-eyebrow">{settings.eyebrow}</p>
             <img
               className="aws-hero__logo"
               src={brandAsset('atsiworks-logo.webp')}
@@ -268,8 +273,8 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
               width="900"
               height="655"
             />
-            <h1 className="aws-hero__title">Built in the garage.</h1>
-            <p className="aws-hero__sub">A KE70, an EG5 and an E36 — our cars, our builds and the events we take them to.</p>
+            <h1 className="aws-hero__title">{settings.heroTitle}</h1>
+            <p className="aws-hero__sub">{settings.heroSub}</p>
             <div className="aws-hero__cta">
               <SiteLink to="cars" className="aws-btn aws-btn--red">
                 Meet the cars
@@ -323,6 +328,17 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
     )
   }
 
+  if (settings.maintenance?.on) {
+    page = (
+      <section className="aws-section aws-section--top aws-maint">
+        <p className="aws-eyebrow">Maintenance</p>
+        <h1 className="aws-title">Back soon.</h1>
+        <p className="aws-lead">{settings.maintenance.message}</p>
+        <Socials />
+      </section>
+    )
+  }
+
   return (
     <div className={`aws aws--${mode}`} lang="en">
       <div className="aws__scroll" ref={scrollRef}>
@@ -353,7 +369,7 @@ export default function AtsiSite({ path = '', go, mode = 'embed', onGarage }) {
           <img src={brandAsset('atsiworks-logo.webp')} alt="AtsiWorks" width="150" height="109" loading="lazy" />
           <div className="aws-footer__meta">
             <div className="aws-footer__socials">
-              {SOCIALS.map((s) => (
+              {socials.map((s) => (
                 <a key={s.id} href={s.url} target="_blank" rel="noopener" aria-label={`AtsiWorks on ${s.label}`} title={s.label}>
                   <SocialIcon id={s.id} size={18} />
                 </a>

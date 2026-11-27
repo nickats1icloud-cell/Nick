@@ -19,7 +19,7 @@ export const CARS = [
     chassis: 'KE70',
     era: '1979–1987',
     jp: 'カローラ',
-    paint: '#d9cdb4',
+    paint: '#c4521d',
     tagline: 'Boxy, light and rear-wheel drive. Old-school done right.',
     specs: { engine: null, power: null, gearbox: null, mods: null },
     story: null,
@@ -31,7 +31,7 @@ export const CARS = [
     chassis: 'EG5',
     era: '1991–1995',
     jp: 'シビック',
-    paint: '#e8e6e1',
+    paint: '#3d5bb5',
     tagline: 'Short wheelbase, high revs, all attitude.',
     specs: { engine: null, power: null, gearbox: null, mods: null },
     story: null,
@@ -39,11 +39,11 @@ export const CARS = [
   },
   {
     id: 'e36',
-    name: 'BMW 3 Series',
+    name: 'BMW 3 Series Coupé',
     chassis: 'E36',
     era: '1990–2000',
     jp: 'ビーエム',
-    paint: '#1f2a44',
+    paint: '#15171b',
     tagline: 'Long hood, straight six energy, built to go sideways.',
     specs: { engine: null, power: null, gearbox: null, mods: null },
     story: null,
@@ -64,18 +64,45 @@ export const SPEC_LABELS = {
   mods: 'Mods',
 }
 
-/** Πλήρης διαδρομή μιας φωτογραφίας, με το base του GitHub Pages. */
+/** Πλήρης διαδρομή μιας στατικής φωτογραφίας, με το base του GitHub Pages. */
 export const photoUrl = (kind, id, file) =>
   `${import.meta.env.BASE_URL}atsiworks/${kind}/${id}/${file}`
 
-/** Όλες οι φωτογραφίες του site, για τη σελίδα Gallery. */
-export function allPhotos() {
+/** Προεπιλεγμένα κείμενα της αρχικής (το admin τα αλλάζει στη βάση). */
+export const DEFAULT_SETTINGS = {
+  eyebrow: 'JDM · Euro · Garage culture',
+  heroTitle: 'Built in the garage.',
+  heroSub: 'A KE70, an EG5 and an E36 — our cars, our builds and the events we take them to.',
+  socials: {
+    instagram: 'https://www.instagram.com/atsiworks/',
+    tiktok: 'https://www.tiktok.com/@atsiworks',
+    facebook: 'https://www.facebook.com/AtsiWorks/',
+  },
+  maintenance: { on: false, message: 'We are tuning the site. Back soon.' },
+}
+
+/**
+ * Το περιεχόμενο σε κανονικοποιημένη μορφή — την ίδια που επιστρέφει και η
+ * βάση (`api.js`): οι φωτογραφίες έχουν ήδη `src`.
+ */
+export const STATIC_CONTENT = {
+  source: 'static',
+  cars: CARS.map((c) => ({
+    ...c,
+    photos: c.photos.map((p) => ({ ...p, src: photoUrl('cars', c.id, p.file) })),
+  })),
+  events: EVENTS.map((e) => ({
+    ...e,
+    photos: e.photos.map((p) => ({ ...p, src: photoUrl('events', e.id, p.file) })),
+  })),
+  settings: DEFAULT_SETTINGS,
+}
+
+/** Όλες οι φωτογραφίες, για τη σελίδα Gallery. */
+export function allPhotos(content) {
   const out = []
-  for (const c of CARS) {
-    for (const p of c.photos) out.push({ ...p, src: photoUrl('cars', c.id, p.file), from: c.chassis })
-  }
-  for (const e of EVENTS) {
-    for (const p of e.photos) out.push({ ...p, src: photoUrl('events', e.id, p.file), from: e.title })
-  }
+  for (const c of content.cars) for (const p of c.photos) out.push({ ...p, from: c.chassis })
+  for (const e of content.events) for (const p of e.photos) out.push({ ...p, from: e.title })
+  for (const p of content.gallery ?? []) out.push(p)
   return out
 }
