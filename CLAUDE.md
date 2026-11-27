@@ -223,6 +223,25 @@ reload) resolve correctly on Pages, which has no server-side rewrite support.
   photos go in `public/atsiworks/{cars,events}/<id>/`. Brand constants,
   socials and `brandAsset()` are in `src/lib/brand.js`; logo files in
   `public/brand/`. Fonts load from Google Fonts in `index.html`.
+  Content comes from **Supabase** (project `syqylbivlflqsivhkjfg`, client in
+  `src/lib/atsiworks/supabase.js`, queries in `api.js`, schema in
+  `supabase/atsiworks/*.sql`); `useAtsiContent` starts from the static
+  `content.js` data and swaps in the DB content when it answers, so a paused
+  project degrades to the static site rather than an empty one. `api.js` is
+  imported dynamically so supabase-js stays out of the main bundle.
+- **AtsiWorks admin (`/atsiworks/admin`: `src/pages/AtsiAdmin.jsx` +
+  `src/components/atsiworks/admin/`)**: modelled on the Nattsu Garage admin
+  (Greek UI, sidebar, `awa-*` styles), lazy-loaded. Supabase Auth email +
+  password, then **mandatory TOTP 2FA** (`AdminAuth.jsx`: enroll with QR, or
+  challenge). Sections: dashboard, cars (specs, paint colour, photos), events
+  (+photos), gallery photos, site texts/socials/maintenance mode, users &
+  roles (admin only), my account. Authorization is enforced by RLS, not the
+  UI: writes need a row in `aw_members` **and** `aal2`, via
+  `aw_private.aw_is_editor()/aw_is_admin()` (kept out of the exposed `public`
+  schema). The first account to sign up becomes admin; later accounts need an
+  `aw_invites` row for their email (a trigger on `auth.users` assigns the
+  role); the last admin can't be removed. Photos upload to the public
+  `atsiworks` Storage bucket after being shrunk in the browser (`shrink()`).
 - **Styling**: no CSS framework — plain CSS in `src/index.css` with design
   tokens defined as CSS custom properties in `:root`: a slate-based dark
   palette, a violet accent with a cyan secondary, a dense spacing scale
